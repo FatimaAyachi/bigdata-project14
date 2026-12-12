@@ -1,0 +1,52 @@
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    environment:
+      - CLUSTER_NAME=ecommerce
+    env_file: ./config/hadoop.env
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+    networks: [bigdata]
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    env_file: ./config/hadoop.env
+    ports:
+      - "9864:9864"
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+    depends_on: [namenode]
+    networks: [bigdata]
+
+  nifi:
+    image: apache/nifi:1.25.0
+    container_name: nifi
+    ports:
+      - "8443:8443"
+    environment:
+      - SINGLE_USER_CREDENTIALS_USERNAME=admin
+      - SINGLE_USER_CREDENTIALS_PASSWORD=${NIFI_PASSWORD}
+      - NIFI_JVM_HEAP_INIT=1g
+      - NIFI_JVM_HEAP_MAX=2g
+    volumes:
+      - ./data:/data
+      - ./config/hadoop:/opt/nifi/hadoop-conf
+      - nifi_conf:/opt/nifi/nifi-current/conf
+    depends_on: [namenode, datanode]
+    networks: [bigdata]
+
+volumes:
+  namenode_data:
+  datanode_data:
+  nifi_conf:
+
+networks:
+  bigdata:
+    name: bigdata
