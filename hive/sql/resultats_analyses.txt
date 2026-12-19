@@ -1,0 +1,118 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Apache Hive (version 4.0.0)
+Driver: Hive JDBC (version 4.0.0)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000> USE ecommerce;
+INFO  : Compiling command(queryId=hive_20261216025918_c7afa0ee-5e62-4154-9021-23d5b7ce05b6): USE ecommerce
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=hive_20261216025918_c7afa0ee-5e62-4154-9021-23d5b7ce05b6); Time taken: 0.005 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hive_20261216025918_c7afa0ee-5e62-4154-9021-23d5b7ce05b6): USE ecommerce
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20261216025918_c7afa0ee-5e62-4154-9021-23d5b7ce05b6); Time taken: 0.008 seconds
+No rows affected (0.058 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- 1. Chiffre d'affaires par catégorie (top 10)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> SELECT category, COUNT(*) AS nb_ventes, ROUND(SUM(total_value), 2) AS chiffre_affaires
+. . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . .> FROM sales_items
+. . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . .> GROUP BY category
+. . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . .> ORDER BY chiffre_affaires DESC
+. . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . .> LIMIT 10;
+INFO  : Compiling command(queryId=hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47): SELECT category, COUNT(*) AS nb_ventes, ROUND(SUM(total_value), 2) AS chiffre_affaires
+FROM sales_items
+GROUP BY category
+ORDER BY chiffre_affaires DESC
+LIMIT 10
+INFO  : No Stats for ecommerce@sales_items, Columns: total_value, category
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:category, type:string, comment:null), FieldSchema(name:nb_ventes, type:bigint, comment:null), FieldSchema(name:chiffre_affaires, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47); Time taken: 0.447 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47): SELECT category, COUNT(*) AS nb_ventes, ROUND(SUM(total_value), 2) AS chiffre_affaires
+FROM sales_items
+GROUP BY category
+ORDER BY chiffre_affaires DESC
+LIMIT 10
+INFO  : Query ID = hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47
+INFO  : Tez session hasn't been created yet. Opening session
+INFO  : Dag name: SELECT category, COUN......res DESC
+LIMIT 10 (Stage-1)
+INFO  : HS2 Host: [cc9fea144ac2], Query ID: [hive_20261216025918_cd6b45c7-b157-4745-b23f-ca2dcb762d47], Dag ID: [dag_1797389958822_0001_1], DAG Session ID: [application_1797389958822_0001]
+INFO  : Status: Running (Executing on YARN cluster with App id application_1797389958822_0001)
+
+[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 1.19 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 2.59 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 3.09 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 3.60 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 4.10 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      1          0        1        0       0       0  
+Reducer 2        container        INITED      2          0        0        2       0       0  
+Reducer 3        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 4.60 s     
+[22;0m[2K----------------------------------------------------------------------------------------------

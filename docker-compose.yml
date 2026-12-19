@@ -42,10 +42,73 @@ services:
     depends_on: [namenode, datanode]
     networks: [bigdata]
 
+  spark:
+    image: apache/spark:3.5.3-python3
+    container_name: spark
+    user: root
+    command: ["sleep", "infinity"]
+    environment:
+      - HOME=/tmp
+      - HADOOP_CONF_DIR=/opt/hadoop-conf
+      - YARN_CONF_DIR=/opt/hadoop-conf
+    volumes:
+      - ./spark:/opt/spark-apps
+      - ./config/hadoop:/opt/hadoop-conf:ro
+    mem_limit: 5g
+    networks: [bigdata]
+
+
+  hive:
+    image: apache/hive:4.0.0
+    container_name: hive
+    environment:
+      - SERVICE_NAME=hiveserver2
+      - SERVICE_OPTS=-Dhive.metastore.warehouse.dir=/opt/hive/data/warehouse
+    ports:
+      - "10001:10000"
+      - "10002:10002"
+    volumes:
+      - ./hive/sql:/opt/hive-sql
+      - hive_data:/opt/hive/data
+    mem_limit: 3g
+    depends_on: [namenode, datanode]
+    networks: [bigdata]
+
+  airflow:
+    build: ./airflow
+    container_name: airflow
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        airflow db migrate
+        airflow users create --username fatima --password "${AIRFLOW_PASSWORD}" --firstname Fatima --lastname Ayachi --role Admin --email fatima@example.com || true
+        airflow scheduler &
+        rm -f /opt/airflow/airflow-webserver.pid
+        exec airflow webserver --port 8080 --workers 1
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__WEBSERVER__WORKERS=1
+      - AIRFLOW__WEBSERVER__WEB_SERVER_MASTER_TIMEOUT=400
+      - AIRFLOW__WEBSERVER__WORKER_TIMEOUT=300
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - airflow_home:/opt/airflow
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID}"
+    mem_limit: 3g
+    networks: [bigdata]
+
 volumes:
   namenode_data:
   datanode_data:
   nifi_conf:
+  hive_data:
+  airflow_home:
 
 networks:
   bigdata:

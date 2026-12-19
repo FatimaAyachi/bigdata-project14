@@ -4,3 +4,33 @@ docker-data/
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+dashboard_env/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+
+# Python environments
+dashboard_env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+airflow/logs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Large generated datasets
+data/raw/
+data/processed/
+data/generated/
+*.parquet
